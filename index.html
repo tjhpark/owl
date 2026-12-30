@@ -20,6 +20,41 @@ const OWL_CONFIG = {
   tagline: "투자 · 사주 · 꿀팁 · 고전 1분 — 매일 하나씩 쓸모 있는 부엉이",
   shareUrl: "",            // 비워 두면 지금 보고 있는 페이지 주소를 복사
 
+  // ── 공개 실측 통계 (유튜브 공개 페이지에서 직접 확인한 값만!) ──────
+  //  · 추정·가짜 숫자 금지. 인스타는 로그인 없이 안 읽혀서 미표기.
+  //  · 갱신할 때는 이 객체 또는 같은 모양의 stats.json 만 덮어쓰면 됨
+  //    (stats.json 이 있으면 페이지가 그 값으로 자동으로 다시 그림)
+  stats: {
+    asOf: "2026-12-31 03:45 KST",
+    sourceLabel: "유튜브 공개 기준",
+    channels: {
+      invest: {
+        cadence: "매일 아침 07:30",
+        videoCount: 12,
+        subscribers: 9,
+        latest: {
+          title: "전쟁 났다는데 왜 반등했지? 미장·앤트로픽·보안주·코스피 한 번에 #Shorts",
+          views: "505",
+          published: "2026.12.29",
+          url: "https://www.youtube.com/shorts/q8WKf-xiGoM"
+        }
+      },
+      saju: {
+        cadence: "격일 저녁 17:30",
+        videoCount: 5,
+        subscribers: 5,
+        latest: {
+          title: "2027 정미년 재물운 — 득재운·수재운·축재운 3가지 (돈은 벌어도 왜 안 모일까?) #Shorts",
+          views: "111",
+          published: "2026.12.30",
+          url: "https://www.youtube.com/shorts/YdDeUH7QB_4"
+        }
+      },
+      honeytips: { cadence: "격일 저녁 17:30 · 준비 중", videoCount: null, subscribers: null, latest: null },
+      books: { cadence: "격일 점심 12:15 · 2027.01.01 오픈 예정", videoCount: null, subscribers: null, latest: null }
+    }
+  },
+
   // ── 메인 강조 배너 2개 ──────────────────────────────
   banners: {
     pdf: {
@@ -51,7 +86,7 @@ const OWL_CONFIG = {
       id: "invest",
       name: "투자하는 부엉이",
       handle: "@mr.owl_invest",
-      desc: "평일 아침 7시 30분, 1분 핵심 시황",
+      desc: "매일 아침 07:30, 1분 핵심 시황",
       avatar: "assets/owl_invest.png",
       accent: "#24406B",
       badge: "",
@@ -280,6 +315,16 @@ const OWL_CONFIG = {
     margin:0;font-size:15px;font-weight:800;letter-spacing:.02em;color:var(--navy);
   }
   .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .asof{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin:-4px 0 12px;
+    font-size:11.5px;font-weight:700;color:#7A8494;letter-spacing:.01em;
+    text-align:center;line-height:1.4;word-break:keep-all;
+  }
+  .asof::before{
+    content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 0 3px rgba(197,150,62,.18);
+  }
 
   /* ── 채널 카드 ───────────────────────── */
   .cards{
@@ -316,6 +361,7 @@ const OWL_CONFIG = {
   .who{min-width:0;flex:1}
   .who h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:var(--navy)}
   .who .handle{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.01em;margin-top:1px}
+  .who .handle .subs{color:#7A8494;font-weight:600;font-size:11.5px;letter-spacing:0}
   .badge{
     position:absolute;top:14px;right:14px;
     font-size:11px;font-weight:800;
@@ -360,6 +406,62 @@ const OWL_CONFIG = {
   }
   .soon-note .spark{font-size:13px}
 
+  /* ── 실측 통계 미니 바 + 최신 업로드 ───────────── */
+  .statbar{
+    display:grid;
+    grid-template-columns:1.45fr 1fr 1fr;
+    gap:6px;
+    margin-top:13px;
+  }
+  .statbar.one{grid-template-columns:1fr}
+  .stat{
+    min-width:0;
+    padding:7px 9px 6px;
+    border-radius:11px;
+    background:rgba(197,150,62,.09);
+    border:1px solid rgba(197,150,62,.24);
+  }
+  .stat .s-label{
+    display:block;
+    font-size:10px;font-weight:800;letter-spacing:.05em;line-height:1.2;
+    color:#8C7441;white-space:nowrap;
+  }
+  .stat .s-val{
+    display:block;margin-top:2px;
+    font-size:clamp(11.5px,3.05vw,13px);font-weight:800;line-height:1.3;
+    color:var(--navy);word-break:keep-all;
+  }
+  .card.is-soon .stat{background:rgba(20,32,51,.035);border-color:rgba(20,32,51,.09)}
+  .card.is-soon .stat .s-label{color:#7A8494}
+  .card.is-soon .stat .s-val{color:var(--ink)}
+
+  .latest{
+    display:flex;align-items:center;gap:9px;
+    margin-top:7px;padding:8px 10px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#fff;
+    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .latest:hover{border-color:var(--accent,var(--gold));transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,32,51,.08)}
+  .latest .play{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--accent,var(--gold));color:#fff;
+  }
+  .latest .play svg{width:11px;height:11px;display:block;margin-left:1px}
+  .latest .latest-body{min-width:0;flex:1}
+  .latest .latest-kicker{
+    display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1.25;
+    color:var(--gold);
+  }
+  .latest .latest-title{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    margin-top:1px;font-size:12.5px;font-weight:700;line-height:1.38;
+    color:var(--navy);word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .latest .latest-go{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--gold);line-height:1}
+
   /* ── 하단 ───────────────────────────── */
   .footer{
     margin-top:30px;
@@ -384,6 +486,7 @@ const OWL_CONFIG = {
     font-size:12px;color:#7A8494;
     max-width:36ch;word-break:keep-all;line-height:1.6;
   }
+  .footer .asof{margin:14px auto 0}
   .copyright{
     margin:12px 0 0;
     font-size:11.5px;letter-spacing:.04em;color:rgba(20,32,51,.45);
@@ -504,6 +607,7 @@ const OWL_CONFIG = {
 
   <!-- ══ 4형제 채널 ══ -->
   <div class="sec-head"><h2>부엉이 4형제 채널</h2><span class="rule"></span></div>
+  <p class="asof" id="asOfTop"></p>
   <section class="cards" id="cards" aria-label="부엉이 4형제 채널"></section>
 
   <!-- ══ 하단 ══ -->
@@ -512,6 +616,7 @@ const OWL_CONFIG = {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
       <span id="copyLabel"></span>
     </button>
+    <p class="asof" id="asOfBottom"></p>
     <p class="disclaimer" id="disclaimer"></p>
     <p class="copyright" id="copyright"></p>
   </footer>
@@ -591,34 +696,85 @@ const OWL_CONFIG = {
     banners.appendChild(btn);
   });
 
-  /* ── 채널 카드 ── */
+  /* ── 채널 카드 (실측 통계 포함) ── */
   const cards = $('#cards');
-  C.channels.forEach(ch => {
-    const links = (ch.links || []).filter(l => l.url);
-    const soon = links.length === 0;
-    const card = document.createElement('article');
-    card.className = 'card' + (soon ? ' is-soon has-badge' : (ch.badge ? ' has-badge' : ''));
-    card.id = 'card-' + ch.id;
-    card.style.setProperty('--accent', ch.accent || '#C5963E');
-    let linksHtml = '';
-    if (soon) {
-      linksHtml = '<span class="soon-note"><span class="spark" aria-hidden="true">✦</span>' + esc(ch.badge || '오픈 준비 중') + '</span>';
-    } else {
-      linksHtml = links.map(l =>
-        '<a class="link-btn ' + (LINK_ICON[l.type] || '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ch.name + ' ' + l.label) + ' (새 창)">' +
-        (ICONS[l.type] || ICONS.threads) + '<span>' + esc(l.label) + '</span></a>'
-      ).join('');
-    }
-    card.innerHTML =
-      (ch.badge ? '<span class="badge">' + esc(ch.badge) + '</span>' : '') +
-      '<div class="card-top">' +
-        '<img class="avatar" src="' + esc(ch.avatar) + '" alt="' + esc(ch.name) + ' 프로필" width="62" height="62" loading="lazy">' +
-        '<div class="who"><h3>' + esc(ch.name) + '</h3><div class="handle">' + esc(ch.handle) + '</div></div>' +
-      '</div>' +
-      '<p class="desc">' + esc(ch.desc) + '</p>' +
-      '<div class="links">' + linksHtml + '</div>';
-    cards.appendChild(card);
-  });
+  function renderCards() {
+    const st = (C.stats && C.stats.channels) ? C.stats.channels : {};
+    cards.innerHTML = '';
+    C.channels.forEach(ch => {
+      const links = (ch.links || []).filter(l => l.url);
+      const soon = links.length === 0;
+      const s = st[ch.id] || {};
+      const hasNums = (s.videoCount != null) || (s.latest && s.latest.views != null);
+      const card = document.createElement('article');
+      card.className = 'card' + (soon ? ' is-soon has-badge' : (ch.badge ? ' has-badge' : ''));
+      card.id = 'card-' + ch.id;
+      card.style.setProperty('--accent', ch.accent || '#C5963E');
+      let linksHtml = '';
+      if (soon) {
+        linksHtml = '<span class="soon-note"><span class="spark" aria-hidden="true">✦</span>' + esc(ch.badge || '오픈 준비 중') + '</span>';
+      } else {
+        linksHtml = links.map(l =>
+          '<a class="link-btn ' + (LINK_ICON[l.type] || '') + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ch.name + ' ' + l.label) + ' (새 창)">' +
+          (ICONS[l.type] || ICONS.threads) + '<span>' + esc(l.label) + '</span></a>'
+        ).join('');
+      }
+      let statsHtml = '';
+      if (s.cadence) {
+        statsHtml += '<div class="statbar' + (hasNums ? '' : ' one') + '">' +
+          '<div class="stat"><span class="s-label">업로드 주기</span><span class="s-val">' + esc(s.cadence) + '</span></div>';
+        if (hasNums) {
+          statsHtml += '<div class="stat"><span class="s-label">올린 영상</span><span class="s-val">' + esc(s.videoCount != null ? s.videoCount + '개' : '—') + '</span></div>' +
+            '<div class="stat"><span class="s-label">최신 조회</span><span class="s-val">' + esc(s.latest && s.latest.views != null ? s.latest.views + '회' : '—') + '</span></div>';
+        }
+        statsHtml += '</div>';
+      }
+      let latestHtml = '';
+      if (s.latest && s.latest.url) {
+        latestHtml = '<a class="latest" href="' + esc(s.latest.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ch.name + ' 최신 업로드: ' + (s.latest.title || '')) + ' (새 창)">' +
+          '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.3v13.4L19 12z"/></svg></span>' +
+          '<span class="latest-body">' +
+            '<span class="latest-kicker">최신 업로드' + (s.latest.published ? ' · ' + esc(s.latest.published) : '') + '</span>' +
+            '<span class="latest-title">' + esc(s.latest.title || '') + '</span>' +
+          '</span>' +
+          '<span class="latest-go" aria-hidden="true">→</span></a>';
+      }
+      const subLine = (s.subscribers != null) ? '<span class="subs"> · 구독자 ' + esc(s.subscribers) + '명</span>' : '';
+      card.innerHTML =
+        (ch.badge ? '<span class="badge">' + esc(ch.badge) + '</span>' : '') +
+        '<div class="card-top">' +
+          '<img class="avatar" src="' + esc(ch.avatar) + '" alt="' + esc(ch.name) + ' 프로필" width="62" height="62" loading="lazy">' +
+          '<div class="who"><h3>' + esc(ch.name) + '</h3><div class="handle">' + esc(ch.handle) + subLine + '</div></div>' +
+        '</div>' +
+        '<p class="desc">' + esc(ch.desc) + '</p>' +
+        statsHtml + latestHtml +
+        '<div class="links">' + linksHtml + '</div>';
+      cards.appendChild(card);
+    });
+  }
+
+  /* ── 실측 기준 시각 (상단·하단에 정직하게 표기) ── */
+  function renderAsOf() {
+    const s = C.stats || {};
+    if (!s.asOf) return;
+    const line = (s.sourceLabel || '유튜브 공개 기준') + ' · ' + s.asOf + ' 업데이트';
+    $('#asOfTop').textContent = line;
+    $('#asOfBottom').textContent = line;
+  }
+  renderCards();
+  renderAsOf();
+
+  /* ── stats.json 이 있으면 그 값으로 다시 그림 (자동 갱신용) ── */
+  fetch('stats.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(st => {
+      if (st && st.channels && JSON.stringify(st) !== JSON.stringify(C.stats)) {
+        C.stats = st;
+        renderCards();
+        renderAsOf();
+      }
+    })
+    .catch(() => {});
 
   /* ── 하단 ── */
   $('#copyLabel').textContent = C.footer.copyLabel;
