@@ -1,16 +1,16 @@
 {
-  "asOf": "2026-12-31 03:45 KST",
+  "asOf": "2026-12-31 09:47 KST",
   "sourceLabel": "유튜브 공개 기준",
   "channels": {
     "invest": {
       "cadence": "매일 아침 07:30",
-      "videoCount": 12,
+      "videoCount": 13,
       "subscribers": 9,
       "latest": {
-        "title": "전쟁 났다는데 왜 반등했지? 미장·앤트로픽·보안주·코스피 한 번에 #Shorts",
-        "views": "505",
-        "published": "2026.12.29",
-        "url": "https://www.youtube.com/shorts/q8WKf-xiGoM"
+        "title": "메모리 경고장에 또 무너진 미국 증시 | 세미애널리시스·앤스로픽·트럼프·FOMC 한 번에 #Shorts",
+        "views": "4",
+        "published": "2026.12.31",
+        "url": "https://www.youtube.com/shorts/Ymw_7BjyZxQ"
       }
     },
     "saju": {
@@ -19,7 +19,7 @@
       "subscribers": 5,
       "latest": {
         "title": "2027 정미년 재물운 — 득재운·수재운·축재운 3가지 (돈은 벌어도 왜 안 모일까?) #Shorts",
-        "views": "111",
+        "views": "126",
         "published": "2026.12.30",
         "url": "https://www.youtube.com/shorts/YdDeUH7QB_4"
       }
